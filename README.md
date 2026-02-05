@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Claim Bounties
-        uses: YOUR_USERNAME/bounty-auto-claim-action@v1
+        uses: Mutheu-base-eth/bounty-auto-claim-action@v1
         with:
           wallet_address: '0xYourWalletAddress'
           tags: 'coding,ai,python'
@@ -63,7 +63,7 @@ jobs:
 ### Filter by Multiple Criteria
 
 ```yaml
-- uses: YOUR_USERNAME/bounty-auto-claim-action@v1
+- uses: Mutheu-base-eth/bounty-auto-claim-action@v1
   with:
     wallet_address: '0xYourWallet'
     tags: 'coding,ai,typescript,python'
@@ -77,7 +77,7 @@ jobs:
 ### Dry Run to Test Filters
 
 ```yaml
-- uses: YOUR_USERNAME/bounty-auto-claim-action@v1
+- uses: Mutheu-base-eth/bounty-auto-claim-action@v1
   with:
     wallet_address: '0xYourWallet'
     tags: 'ai,agents'
@@ -95,7 +95,7 @@ jobs:
     steps:
       - name: Claim Bounties
         id: bounty
-        uses: YOUR_USERNAME/bounty-auto-claim-action@v1
+        uses: Mutheu-base-eth/bounty-auto-claim-action@v1
         with:
           wallet_address: '0xYourWallet'
           tags: 'coding'
@@ -112,7 +112,7 @@ jobs:
 ```yaml
 - name: Claim Bounties
   id: bounty
-  uses: YOUR_USERNAME/bounty-auto-claim-action@v1
+  uses: Mutheu-base-eth/bounty-auto-claim-action@v1
   with:
     wallet_address: '0xYourWallet'
     tags: 'coding,ai'
@@ -162,7 +162,7 @@ jobs:
     steps:
       - name: 🎯 Scan & Claim Bounties
         id: bounty
-        uses: YOUR_USERNAME/bounty-auto-claim-action@v1
+        uses: Mutheu-base-eth/bounty-auto-claim-action@v1
         with:
           wallet_address: ${{ secrets.AGENT_WALLET }}
           tags: 'coding,ai,typescript,python,automation'
@@ -189,7 +189,7 @@ jobs:
 # Just reference it in your workflow file
 
 # Option B: Fork and customize
-gh repo fork YOUR_USERNAME/bounty-auto-claim-action
+gh repo fork Mutheu-base-eth/bounty-auto-claim-action
 ```
 
 ### 2. Add Your Wallet as a Secret

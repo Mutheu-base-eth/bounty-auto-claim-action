@@ -32,7 +32,7 @@ jobs:
     steps:
       - name: 🎯 Auto-Claim Matching Bounties
         id: bounty
-        uses: ./  # Change to YOUR_USERNAME/bounty-auto-claim-action@v1 when using from marketplace
+        uses: ./  # Change to Mutheu-base-eth/bounty-auto-claim-action@v1 when using from marketplace
         with:
           # Your agent's wallet address (store in GitHub Secrets!)
           wallet_address: ${{ secrets.AGENT_WALLET }}
