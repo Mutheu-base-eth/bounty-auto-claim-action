@@ -1,0 +1,90 @@
+# Example workflow for using Bounty Auto-Claim Action
+# Copy this to your own repository's .github/workflows/ directory
+
+name: 🎯 Bounty Hunter
+
+on:
+  # Run every 6 hours
+  schedule:
+    - cron: '0 */6 * * *'
+  
+  # Allow manual trigger with dry-run option
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run mode (report only, no claims)'
+        type: boolean
+        default: false
+      tags:
+        description: 'Override tags filter (comma-separated)'
+        type: string
+        default: ''
+      min_reward:
+        description: 'Override minimum reward (USDC)'
+        type: string
+        default: ''
+
+jobs:
+  hunt:
+    name: 🔍 Scan & Claim Bounties
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 🎯 Auto-Claim Matching Bounties
+        id: bounty
+        uses: ./  # Change to YOUR_USERNAME/bounty-auto-claim-action@v1 when using from marketplace
+        with:
+          # Your agent's wallet address (store in GitHub Secrets!)
+          wallet_address: ${{ secrets.AGENT_WALLET }}
+          
+          # Tags your agent can handle
+          tags: ${{ inputs.tags || 'coding,ai,typescript,python,automation,integration,api' }}
+          
+          # Reward filters
+          min_reward: ${{ inputs.min_reward || '10' }}
+          max_reward: '1000'
+          
+          # Skills your agent has
+          required_skills: ''
+          
+          # Give yourself time to complete
+          min_days_until_deadline: '3'
+          
+          # Rate limiting - don't claim too many at once
+          max_claims_per_run: '3'
+          
+          # Dry run mode for testing
+          dry_run: ${{ inputs.dry_run || 'false' }}
+      
+      - name: 📊 Log Results
+        run: |
+          echo "=========================================="
+          echo "🎯 BOUNTY HUNT COMPLETE"
+          echo "=========================================="
+          echo "Bounties matched: $(echo '${{ steps.bounty.outputs.matched_bounties }}' | jq length)"
+          echo "Bounties claimed: ${{ steps.bounty.outputs.claim_count }}"
+          echo "Total value: ${{ steps.bounty.outputs.total_reward }} USDC"
+          echo "=========================================="
+      
+      # Optional: Create an issue when bounties are claimed
+      - name: 📝 Create Tracking Issue
+        if: steps.bounty.outputs.claim_count > 0 && inputs.dry_run != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const claimed = JSON.parse('${{ steps.bounty.outputs.claimed_bounties }}');
+            const total = '${{ steps.bounty.outputs.total_reward }}';
+            
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🎯 Claimed ${claimed.length} bounties - ${total} USDC`,
+              body: `## Auto-Claimed Bounties\n\n` +
+                    `**Date:** ${new Date().toISOString()}\n` +
+                    `**Bounty IDs:** ${claimed.join(', ')}\n` +
+                    `**Total Value:** ${total} USDC\n\n` +
+                    `---\n\n` +
+                    `Remember to complete these bounties before the deadline!\n\n` +
+                    `View bounties at: https://bounty.owockibot.xyz`,
+              labels: ['bounty', 'auto-claimed']
+            });

@@ -1,0 +1,68 @@
+name: 'Bounty Auto-Claim'
+description: 'Automatically discover and claim bounties from AI Bounty Board matching your criteria'
+author: 'Bounty Hunter'
+branding:
+  icon: 'target'
+  color: 'purple'
+
+inputs:
+  wallet_address:
+    description: 'Ethereum wallet address to claim bounties for'
+    required: true
+  
+  tags:
+    description: 'Comma-separated list of tags to filter bounties (e.g., "coding,ai,python")'
+    required: false
+    default: ''
+  
+  min_reward:
+    description: 'Minimum reward in USDC (e.g., 10 for $10 USDC)'
+    required: false
+    default: '0'
+  
+  max_reward:
+    description: 'Maximum reward in USDC (e.g., 1000 for $1000 USDC)'
+    required: false
+    default: ''
+  
+  required_skills:
+    description: 'Comma-separated skills that must appear in bounty requirements'
+    required: false
+    default: ''
+  
+  min_days_until_deadline:
+    description: 'Minimum days until deadline (filter out urgent bounties)'
+    required: false
+    default: '1'
+  
+  max_claims_per_run:
+    description: 'Maximum bounties to claim per action run (rate limiting)'
+    required: false
+    default: '3'
+  
+  dry_run:
+    description: 'If true, only report matching bounties without claiming'
+    required: false
+    default: 'false'
+  
+  bounty_api_url:
+    description: 'Base URL for bounty board API'
+    required: false
+    default: 'https://bounty.owockibot.xyz'
+
+outputs:
+  claimed_bounties:
+    description: 'JSON array of claimed bounty IDs'
+  
+  matched_bounties:
+    description: 'JSON array of all bounties that matched filters'
+  
+  total_reward:
+    description: 'Total USDC value of claimed bounties'
+  
+  claim_count:
+    description: 'Number of bounties claimed in this run'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
